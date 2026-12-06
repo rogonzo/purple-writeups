@@ -7,11 +7,14 @@ the detection fires → note how to improve both sides.**
 
 ## Write-ups
 
+```markdown
 | # | Title | Attack | Detection | ATT&CK |
 |---|-------|--------|-----------|--------|
 | 001 | [Port scan with netrecon](writeups/001-netrecon-portscan/) | `netrecon` | `port_scan_burst` | T1046 |
 | 002 | [SSH brute force](writeups/002-ssh-bruteforce/) | `hydra` | `ssh_bruteforce` | T1110.001 |
 | 003 | [Slow scan evasion](writeups/003-slow-scan-evasion/) | `netrecon --delay` | `slow_scan` | T1046 |
+| 004 | [Real scan detection with sigwood](writeups/004-sigwood-scan-detection/) | `netrecon` | sigwood `scan` | T1046 ||
+```
 
 ## Example
 
