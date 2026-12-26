@@ -65,3 +65,21 @@ Offense: rogonzo/netrecon
 Detection tool: sigwood
 
 Prior write-ups: #003 slow-scan evasion, #004 real scan detection
+
+## Follow-on — custom sequential detector
+
+The built-in `scan` detector catches scan *shape* (vertical, no normal close).
+To catch scan *ordering* — ports visited in near-sequential order — I added a
+custom detector to a fork of sigwood:
+
+- Fork: [rogonzo/sigwood](https://github.com/rogonzo/sigwood)
+- Detector: `sigwood/detectors/sequential.py`
+- Logic: for each (src, dst) pair, sort distinct destination ports and check
+  that ≥80% of consecutive pairs are within 2 ports of each other. A sequential
+  scanner (netrecon 1-100) trips this; a randomized scan does not.
+- Result on the slow-scan capture: **fires** on `10.0.2.15 → 45.33.32.156`
+  (100 ports, sequential ratio ≈ 1.0).
+
+This is the third detector design in the portfolio:
+rate-based (`port_scan_burst`), total-based (`slow_scan`), shape-based
+(sigwood `scan`), and now order-based (`sequential`).
