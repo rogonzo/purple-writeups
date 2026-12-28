@@ -23,19 +23,21 @@ Using hydra against the lab host with a tiny wordlist:
 hydra -l testuser -P /usr/share/wordlists/rockyou.txt \
       ssh://192.168.1.20 -t 4 -VOutput (abridged):
 
-text
 [22][ssh] host: 192.168.1.20   login: testuser   password: <found>
 1 of 1 target successfully completed, 1 valid password found
+```
+
 Even if no password is found, the failure burst is what we care about.
 
 What the defender sees
+```
 /var/log/auth.log on the target:
 
-text
 Nov 25 12:01:01 lab sshd[1234]: Failed password for testuser from 192.168.1.10 port 51234 ssh2
 Nov 25 12:01:02 lab sshd[1235]: Failed password for testuser from 192.168.1.10 port 51236 ssh2
 Nov 25 12:01:02 lab sshd[1236]: Failed password for testuser from 192.168.1.10 port 51238 ssh2
-...
+```
+
 Signature: one source IP, many auth failures, short window.
 
 Detection
@@ -44,7 +46,7 @@ Rule: detect-lab/rules/ssh_bruteforce.yml
 Logic: count() by src_ip > 10 within 5m where message contains Failed password.
 
 Result
-✅ Rule fired. The burst was detected within the 5-minute window.
+Rule fired. The burst was detected within the 5-minute window.
 
 What I'd improve
 Attack side: slow the attempt rate to defeat the 5m window — a "low
